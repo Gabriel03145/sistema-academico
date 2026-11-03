@@ -1,27 +1,49 @@
-Markdown
+# Sistema de Gerenciamento Acadêmico
 
-# Sistema de gerenciamento acadêmico
+Programa de terminal em Python que calcula a média de cada aluno, diz se foi aprovado ou reprovado e imprime um relatório alinhado em colunas.
 
-Este é um sistema de gerenciamento acadêmico modular executado via terminal desenvolvido para o gerenciamento de notas e acompanhamento de desempenho acadêmico dos estudantes. A aplicação automatiza o processo de cálculo de médias e gera relatórios a partir de dados armazenados.
+Fiz este projeto para praticar funções, listas de dicionários, separação em módulos e testes com `unittest`.
 
----
+## O que faz
 
-# Funcionalidades
+- Calcula a média das notas e arredonda para 2 casas. Lista de notas vazia dá 0.0, sem erro de divisão por zero.
+- Define a situação: aprovado com média 7.0 ou mais, reprovado abaixo disso. A nota de corte pode ser trocada.
+- Imprime o relatório com nome, média e situação de cada aluno.
+- Avisa quando não há nenhum aluno cadastrado.
 
-* Centraliza dados, organizando os registros através de uma lista de dicionários contendo dados brutos dos estudantes (nome e notas).
-* Processa médias aritméticas com arredondamento de precisão (duas casas decimais) e tratamento para listas vazias.
-* Exibe uma tabela organizada, alinhada e nítida no terminal para a leitura da gestão escolar.
+## Estrutura
 
-# Estrutura de arquivos do projeto
+- `dados.py`: lista de alunos de exemplo (nome e notas)
+- `gerenciador_notas.py`: `calcular_media`, `verificar_aprovacao` e `gerar_relatorio`
+- `test.notas.py`: testes unitários
 
-Foi divido em módulos para as boas práticas na programação e os padrões de PEP8:
-banco_dados: armazena o nome, situação (reprovado ou aprovado) e a lista de notas dos alunos.
-operacoes: contém funções 'calcular_media', 'verificar_aprovacao' e a 'gerar_relatorio'que une os dados e a lógica.
+## Como rodar
 
-# Executar o projeto
+Precisa de Python 3. Não há dependências externas.
 
-Para rodar o sistema e visualizar o relatório acadêmico na sua máquina, siga os passos:
-1 Pré-requisitos: tenha Python 3 instalado no computador.
-2 Navegação: abra o terminal (ou Prompt de comando) e entre na pasta onde os arquivos estão salvos:
-```bash
-cd /caminho/da/pasta/do/seu/projeto
+Gerar o relatório com os alunos de exemplo:
+
+```
+python -c "from gerenciador_notas import gerar_relatorio; from dados import banco_estudantes; gerar_relatorio(banco_estudantes)"
+```
+
+Rodar os testes:
+
+```
+python test.notas.py
+```
+
+São 7 testes: média normal, lista vazia, notas zeradas, aprovação, nota exatamente no corte, reprovação e nota de corte igual a zero.
+
+## Limitações
+
+- Os alunos ficam fixos em `dados.py`. Não dá para cadastrar nem salvar nada.
+- Não existe menu: o relatório é chamado pelo comando acima.
+- Só `calcular_media` e `verificar_aprovacao` têm teste. O `gerar_relatorio` não.
+- O arquivo de teste tem o nome `test.notas.py`, então o `python -m unittest discover` não o encontra.
+
+## Próximos passos
+
+- Renomear o teste para `test_notas.py`
+- Criar um `main.py` com menu para cadastrar alunos e notas
+- Guardar os dados em arquivo ou banco
